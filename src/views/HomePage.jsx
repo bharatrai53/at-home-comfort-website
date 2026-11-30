@@ -86,10 +86,6 @@ export function HomePage() {
             </div>
           </Reveal>
         </div>
-        <div style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", zIndex: 2, opacity: 0.4 }}>
-          <div style={{ width: 1, height: 40, background: "linear-gradient(180deg, transparent, rgba(255,255,255,0.5))", margin: "0 auto 8px" }} />
-          <div style={{ fontFamily: F.body, fontSize: 10, color: "rgba(255,255,255,0.5)", letterSpacing: "0.15em", textTransform: "uppercase" }}>Scroll</div>
-        </div>
       </div>
 
       <CityTicker />
