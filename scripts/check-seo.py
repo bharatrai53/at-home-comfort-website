@@ -96,3 +96,17 @@ print(f'PASS: Original homepage headline and assisted-living metadata for {len(a
 size = json.loads(check_output(['node', '--input-type=module', '-e', 'import sharp from "sharp"; const m = await sharp("out/optimized/social-home.jpg").metadata(); console.log(JSON.stringify([m.width,m.height]));'], text=True))
 assert size == [1200, 630]
 print('PASS: linked WebPage identities, zero orphan pages, and 1200x630 social image.')
+
+# Registration review: disclosures must appear at the form, not only in the footer.
+tour = pages['/schedule-a-tour/']
+checkbox = [a for t, a in tour.tags if t == 'input' and a.get('id') == 'tour-sms-consent']
+assert len(checkbox) == 1 and checkbox[0].get('type') == 'checkbox'
+assert 'required' not in checkbox[0] and 'checked' not in checkbox[0]
+assert 'SMS consent is optional and is not required to request a tour.' in ''.join(tour.text)
+assert '/privacy-policy/' in pages
+policy_text = ''.join(pages['/privacy-policy/'].text)
+assert 'No mobile information will be shared with third parties/affiliates for marketing/promotional purposes.' in policy_text
+assert 'All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.' in policy_text
+for path, page in pages.items():
+    assert any(t == 'a' and a.get('href') == '/privacy-policy/' for t, a in page.tags), path
+print('PASS: optional unchecked SMS consent, form disclosure, accessible privacy policy and policy links on every page.')

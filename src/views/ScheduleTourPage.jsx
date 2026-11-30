@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { buildTourSubmission, SMS_DISCLOSURE, SMS_DISCLOSURE_VERSION, TOUR_SOURCE } from "../lib/tourSubmission.mjs";
 import { T, F } from "../tokens";
 import { Ico } from "../components/Icons";
 import { Section } from "../components/ui/Section";
@@ -10,6 +12,8 @@ import { PageSEO } from "../components/PageSEO";
 import { PageHero } from "../components/PageHero";
 
 export function ScheduleTourPage() {
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
   const [fields, setFields] = useState({
@@ -48,16 +52,20 @@ export function ScheduleTourPage() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    if (submitting) return;
+    setError(false);
+    setSubmitting(true);
     fetch("/tour-form.html", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ "form-name": "tour-request", ...fields }).toString(),
+      body: buildTourSubmission(fields, smsConsent).toString(),
     })
       .then((response) => {
         if (!response.ok) throw new Error("Tour request failed");
         setSubmitted(true);
       })
-      .catch(() => setError(true));
+      .catch(() => setError(true))
+      .finally(() => setSubmitting(false));
   };
 
   return (
@@ -122,9 +130,21 @@ export function ScheduleTourPage() {
                         <label style={labelStyle} htmlFor="tour-message">Tell Us About Your Loved One</label>
                         <textarea id="tour-message" rows={4} name="message" value={fields.message} onChange={updateField("message")} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
-                      {error ? <p style={{ fontFamily: F.body, fontSize: 14, color: "#c0392b", marginBottom: 16 }}>Something went wrong. Please try again or call us directly.</p> : null}
-                      <button type="submit" style={{ width: "100%", textAlign: "center", background: T.gold, color: T.white, border: "none", borderRadius: T.radius, padding: "14px 32px", fontFamily: F.body, fontSize: 15, fontWeight: 600, cursor: "pointer", boxShadow: "0 4px 20px rgba(196,154,82,0.25)" }}>
-                        Submit Tour Request
+                      <div style={{ marginBottom: 24, padding: 18, background: T.cream, border: `1px solid ${T.border}`, borderRadius: T.radius }}>
+                        <label htmlFor="tour-sms-consent" style={{ display: "flex", alignItems: "flex-start", gap: 12, fontFamily: F.body, fontSize: 13, color: T.textBody, lineHeight: 1.7, cursor: "pointer" }}>
+                          <input id="tour-sms-consent" name="sms-consent" type="checkbox" value="yes" checked={smsConsent} onChange={event => setSmsConsent(event.target.checked)} aria-describedby="tour-sms-help" style={{ flexShrink: 0, width: 18, height: 18, marginTop: 3, accentColor: T.navy }} />
+                          <span>{SMS_DISCLOSURE} I have read and acknowledge the <Link href="/privacy-policy/" style={{ color: T.navy, textDecoration: "underline" }}>Privacy Policy</Link>.</span>
+                        </label>
+                        <p id="tour-sms-help" style={{ fontFamily: F.body, fontSize: 12, color: T.textBody, lineHeight: 1.7, marginTop: 12 }}>
+                          SMS consent is optional and is not required to request a tour. For assistance, call <a href="tel:9256056218" style={{ color: T.navy, whiteSpace: "nowrap" }}>925-605-6218</a>.
+                        </p>
+                        <input type="hidden" name="sms-disclosure-version" value={SMS_DISCLOSURE_VERSION} />
+                        <input type="hidden" name="sms-disclosure-text" value={SMS_DISCLOSURE} />
+                        <input type="hidden" name="form-source" value={TOUR_SOURCE} />
+                      </div>
+                      {error ? <p role="alert" style={{ fontFamily: F.body, fontSize: 14, color: "#c0392b", marginBottom: 16 }}>Something went wrong. Please try again or call us directly.</p> : null}
+                      <button type="submit" disabled={submitting} aria-busy={submitting} style={{ width: "100%", textAlign: "center", background: T.gold, color: T.white, border: "none", borderRadius: T.radius, padding: "14px 32px", fontFamily: F.body, fontSize: 15, fontWeight: 600, cursor: "pointer", boxShadow: "0 4px 20px rgba(196,154,82,0.25)" }}>
+                        {submitting ? "Sending Request…" : "Submit Tour Request"}
                       </button>
                     </form>
                   </>

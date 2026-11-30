@@ -1,6 +1,11 @@
 export const SITE_URL = "https://athomecomfortliving.com";
 export const SITE_NAME = "At Home Comfort Assisted Living";
 export const corePages = {
+  "privacy-policy": {
+    "title": "Privacy Policy & SMS Consent | At Home Comfort",
+    "description": "How At Home Comfort Assisted Living handles website inquiries, personal information, SMS consent, and your text messaging choices.",
+    "path": "/privacy-policy/"
+  },
   "home": {
     "title": "Assisted Living in Manteca, CA | At Home Comfort",
     "description": "A small, family-style assisted living home in Manteca, CA offering personalized senior care, daily support, meals, medication routines, and private tours.",

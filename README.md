@@ -130,3 +130,13 @@ After changes, run `npm run build` followed by `npm run seo:check` to validate t
 ### Search-engine verification
 
 Google Business Profile is not required to set up Search Console. Set `GOOGLE_SITE_VERIFICATION` (Google HTML-tag content value) and optionally `BING_SITE_VERIFICATION` in the Netlify build environment, then redeploy before clicking Verify. See `.env.example` and [the October SEO follow-up](docs/SEO-FOLLOWUP-2026-10-15.md). DNS verification for a domain property is a separate option. Verification is prepared, not automatically completed.
+
+## Tour-form SMS consent
+
+The tour form has an optional, unchecked SMS consent box and links to `/privacy-policy/`. Both the form and footer link the public policy. A tour can be requested without agreeing to text messages.
+
+Submissions include `sms-consent` (`yes` or `no`), `sms-disclosure-version`, `sms-disclosure-text`, and `form-source`. Netlify's detection form in `public/tour-form.html` declares those fields. Netlify's submission record supplies the server-side received time; no browser-generated timestamp is presented as proof of when consent was received. Disclosure text/version and serialization live in `src/lib/tourSubmission.mjs`; increment the version when changing the disclosure.
+
+This records consent; it does not enroll anyone in Ooma or send an SMS. Staff must honor the recorded choice and configure/test STOP and HELP handling with Ooma. Confirm both consent choices appear correctly in real Netlify submissions after deployment, before resubmitting the form/policy URLs to Ooma. Only Ooma can confirm registration approval.
+
+Run `npm test`, `npm run build`, and `npm run seo:check` after changes. Local browser tests intercepted POSTs and sent no real inquiries or text messages.

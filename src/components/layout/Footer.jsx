@@ -137,9 +137,10 @@ export function Footer() {
             Privacy &amp; Text Messaging
           </h2>
           <p style={{ fontFamily: F.body, fontSize: 12, color: "rgba(255,255,255,0.65)", lineHeight: 1.8, margin: 0 }}>
-            At Home Comfort Assisted Living values your privacy. We use your phone number only to communicate regarding inquiries, appointments, services, and care-related updates. We do not sell or share your personal information or SMS consent with third parties for marketing purposes. By opting in, you agree to receive text messages from us. Message frequency varies, and message and data rates may apply. You may reply STOP at any time to unsubscribe or HELP for assistance. For questions, contact us at{" "}
+            At Home Comfort Assisted Living values your privacy. We use your phone number only to communicate regarding inquiries, appointments, services, and care-related updates. We do not sell or share your personal information or SMS consent with third parties for marketing purposes. Text messaging is optional. By checking the SMS consent box on our inquiry form, you agree to receive text messages from us. Message frequency varies, and message and data rates may apply. You may reply STOP at any time to unsubscribe or HELP for assistance. For questions, contact us at{" "}
             <a href="tel:925-605-6218" style={{ color: T.gold, textDecoration: "underline", textUnderlineOffset: 3, whiteSpace: "nowrap" }}>925-605-6218</a>.
           </p>
+          <Link href="/privacy-policy/" style={{ display: "inline-block", marginTop: 12, fontFamily: F.body, fontSize: 13, color: T.gold, textDecoration: "underline", textUnderlineOffset: 3 }}>Privacy Policy</Link>
         </section>
       </div>
     </footer>
