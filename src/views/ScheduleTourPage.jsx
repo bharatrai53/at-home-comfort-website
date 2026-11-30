@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { buildTourSubmission, SMS_DISCLOSURE, SMS_DISCLOSURE_VERSION, TOUR_SOURCE } from "../lib/tourSubmission.mjs";
+import { buildTourSubmission, SMS_CONSENT_STATEMENT, SMS_CONSENT_TERMS, SMS_DISCLOSURE, SMS_DISCLOSURE_VERSION, TOUR_SOURCE } from "../lib/tourSubmission.mjs";
 import { T, F } from "../tokens";
 import { Ico } from "../components/Icons";
 import { Section } from "../components/ui/Section";
@@ -130,18 +130,24 @@ export function ScheduleTourPage() {
                         <label style={labelStyle} htmlFor="tour-message">Tell Us About Your Loved One</label>
                         <textarea id="tour-message" rows={4} name="message" value={fields.message} onChange={updateField("message")} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
-                      <div style={{ marginBottom: 24, padding: 18, background: T.cream, border: `1px solid ${T.border}`, borderRadius: T.radius }}>
-                        <label htmlFor="tour-sms-consent" style={{ display: "flex", alignItems: "flex-start", gap: 12, fontFamily: F.body, fontSize: 13, color: T.textBody, lineHeight: 1.7, cursor: "pointer" }}>
-                          <input id="tour-sms-consent" name="sms-consent" type="checkbox" value="yes" checked={smsConsent} onChange={event => setSmsConsent(event.target.checked)} aria-describedby="tour-sms-help" style={{ flexShrink: 0, width: 18, height: 18, marginTop: 3, accentColor: T.navy }} />
-                          <span>{SMS_DISCLOSURE} I have read and acknowledge the <Link href="/privacy-policy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)" style={{ color: T.navy, textDecoration: "underline" }}>Privacy Policy</Link>.</span>
+                      <fieldset style={{ margin: "0 0 24px", padding: "12px 14px", background: T.white, border: `1px solid ${T.creamDark}`, borderRadius: 8, minWidth: 0 }}>
+                        <legend style={{ float: "left", width: "100%", padding: 0, marginBottom: 8, fontFamily: F.body, fontSize: 12, fontWeight: 600, letterSpacing: 0.3, color: T.navy }}>
+                          Text updates <span style={{ fontWeight: 400, color: T.textBody }}>· Optional</span>
+                        </legend>
+                        <label htmlFor="tour-sms-consent" style={{ clear: "both", display: "flex", alignItems: "flex-start", gap: 10, fontFamily: F.body, fontSize: 13, color: T.textBody, lineHeight: 1.55, cursor: "pointer" }}>
+                          <input id="tour-sms-consent" name="sms-consent" type="checkbox" value="yes" checked={smsConsent} onChange={event => setSmsConsent(event.target.checked)} aria-describedby="tour-sms-terms tour-sms-help" style={{ flexShrink: 0, width: 16, height: 16, marginTop: 2, accentColor: T.navy }} />
+                          <span>{SMS_CONSENT_STATEMENT}</span>
                         </label>
-                        <p id="tour-sms-help" style={{ fontFamily: F.body, fontSize: 12, color: T.textBody, lineHeight: 1.7, marginTop: 12 }}>
-                          SMS consent is optional and is not required to request a tour. For assistance, call <a href="tel:9256056218" style={{ color: T.navy, whiteSpace: "nowrap" }}>925-605-6218</a>.
+                        <p id="tour-sms-terms" style={{ fontFamily: F.body, fontSize: 12, color: T.textBody, lineHeight: 1.6, margin: "6px 0 0 26px" }}>
+                          {SMS_CONSENT_TERMS} I have read and acknowledge the <Link href="/privacy-policy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)" style={{ color: T.navy, textDecoration: "underline" }}>Privacy Policy</Link>.
+                        </p>
+                        <p id="tour-sms-help" style={{ fontFamily: F.body, fontSize: 12, color: T.textBody, lineHeight: 1.6, margin: "8px 0 0 26px" }}>
+                          <strong style={{ fontWeight: 600, color: T.navy }}>Not required to request a tour.</strong> For assistance, call <a href="tel:9256056218" style={{ color: T.navy, whiteSpace: "nowrap" }}>925-605-6218</a>.
                         </p>
                         <input type="hidden" name="sms-disclosure-version" value={SMS_DISCLOSURE_VERSION} />
                         <input type="hidden" name="sms-disclosure-text" value={SMS_DISCLOSURE} />
                         <input type="hidden" name="form-source" value={TOUR_SOURCE} />
-                      </div>
+                      </fieldset>
                       {error ? <p role="alert" style={{ fontFamily: F.body, fontSize: 14, color: "#c0392b", marginBottom: 16 }}>Something went wrong. Please try again or call us directly.</p> : null}
                       <button type="submit" disabled={submitting} aria-busy={submitting} style={{ width: "100%", textAlign: "center", background: T.gold, color: T.white, border: "none", borderRadius: T.radius, padding: "14px 32px", fontFamily: F.body, fontSize: 15, fontWeight: 600, cursor: "pointer", boxShadow: "0 4px 20px rgba(196,154,82,0.25)" }}>
                         {submitting ? "Sending Request…" : "Submit Tour Request"}
