@@ -3,6 +3,7 @@ import Link from "next/link";
 import { T, F } from "../../tokens";
 import { siteLinks } from "../../data";
 import { localPageConfigs } from "../../data/localPages";
+import { ADDRESS, MAPS_URL } from "../../seo/site";
 
 const localGuideLinks = [
   { label: "Assisted Living in Manteca, CA", path: "/assisted-living-manteca-ca/" },
@@ -120,7 +121,13 @@ export function Footer() {
                 admin@athomecomfortliving.com
               </a>
               <br />
-              Manteca, CA
+              <address style={{ fontStyle: "normal" }}>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>
+                  {ADDRESS.street}
+                  <br />
+                  {ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}
+                </a>
+              </address>
             </div>
           </div>
         </div>

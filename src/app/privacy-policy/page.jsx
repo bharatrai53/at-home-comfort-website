@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { corePages } from "../../seo/site";
+import { corePages, ADDRESS } from "../../seo/site";
 import { pageMetadata } from "../../seo/metadata";
 import { PageSEO } from "../../components/PageSEO";
 import { PageHero } from "../../components/PageHero";
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           <h2 style={headingStyle}>Retention, Security, and Requests</h2>
           <p>We retain inquiry and consent information as needed to respond to requests, administer communication preferences, and meet applicable recordkeeping obligations. We take reasonable measures to protect information, but no internet transmission or storage method is completely secure. Contact us to request access to, correction of, or deletion of information you provided. Some records may need to be retained to meet applicable obligations.</p>
           <h2 style={headingStyle}>Contact Us</h2>
-          <p>At Home Comfort Assisted Living<br />Manteca, California<br />Phone: <a href="tel:9256056218" style={{ color: T.navy }}>925-605-6218</a><br />Email: <a href="mailto:admin@athomecomfortliving.com" style={{ color: T.navy }}>admin@athomecomfortliving.com</a></p>
+          <p>At Home Comfort Assisted Living<br />{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}<br />Phone: <a href="tel:9256056218" style={{ color: T.navy }}>925-605-6218</a><br />Email: <a href="mailto:admin@athomecomfortliving.com" style={{ color: T.navy }}>admin@athomecomfortliving.com</a></p>
           <h2 style={headingStyle}>Policy Updates</h2>
           <p>We may update this policy as our practices change. The effective date above identifies the current version.</p>
           <p style={{ marginTop: 32 }}><Link href="/schedule-a-tour/" style={{ color: T.navy }}>Return to Schedule a Tour</Link></p>

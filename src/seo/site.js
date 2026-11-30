@@ -1,5 +1,9 @@
 export const SITE_URL = "https://athomecomfortliving.com";
 export const SITE_NAME = "At Home Comfort Assisted Living";
+export const ADDRESS = { street: "2141 Monferrato St.", city: "Manteca", region: "CA", postalCode: "95337" };
+export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_LINE)}`;
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS_LINE)}&z=15&output=embed`;
 export const corePages = {
   "privacy-policy": {
     "title": "Privacy Policy & SMS Consent | At Home Comfort",

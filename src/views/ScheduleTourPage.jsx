@@ -4,12 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { buildTourSubmission, SMS_CONSENT_STATEMENT, SMS_CONSENT_TERMS, SMS_DISCLOSURE, SMS_DISCLOSURE_VERSION, TOUR_SOURCE } from "../lib/tourSubmission.mjs";
 import { T, F } from "../tokens";
+import { ADDRESS_LINE, MAPS_URL, MAP_EMBED_URL } from "../seo/site";
 import { Ico } from "../components/Icons";
 import { Section } from "../components/ui/Section";
 import { SectionLabel } from "../components/ui/SectionLabel";
 import { Reveal } from "../components/ui/Reveal";
 import { PageSEO } from "../components/PageSEO";
-import { PageHero } from "../components/PageHero";
 
 export function ScheduleTourPage() {
   const [smsConsent, setSmsConsent] = useState(false);
@@ -26,7 +26,7 @@ export function ScheduleTourPage() {
 
   const inputStyle = {
     width: "100%",
-    padding: "14px 18px",
+    padding: "10px 14px",
     borderRadius: T.radius,
     border: `1px solid ${T.border}`,
     fontFamily: F.body,
@@ -42,7 +42,7 @@ export function ScheduleTourPage() {
     fontWeight: 600,
     color: T.navy,
     display: "block",
-    marginBottom: 6,
+    marginBottom: 4,
     letterSpacing: "0.05em",
   };
 
@@ -79,12 +79,11 @@ export function ScheduleTourPage() {
           { name: "Schedule a Tour", path: "/schedule-a-tour/" },
         ]}
       />
-      <PageHero title="Schedule a Tour" subtitle="See our home in person and discover if At Home Comfort is the right fit." />
-      <Section bg={T.cream}>
-        <div style={{ display: "flex", gap: 56, flexWrap: "wrap", alignItems: "flex-start" }}>
-          <div style={{ flex: "1 1 460px", minWidth: "min(280px, 100%)" }}>
+      <Section bg={T.cream} style={{ padding: "140px 24px 40px" }}>
+        <div style={{ display: "flex", gap: 36, flexWrap: "wrap", alignItems: "flex-start" }}>
+          <div style={{ flex: "1.65 1 580px", minWidth: "min(280px, 100%)" }}>
             <Reveal>
-              <div style={{ background: T.white, borderRadius: T.radiusLg, padding: "40px 36px", border: `1px solid ${T.border}`, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
+              <div className="tour-form-card" style={{ background: T.white, borderRadius: T.radiusLg, padding: 20, border: `1px solid ${T.border}`, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
                 {submitted ? (
                   <div style={{ textAlign: "center", padding: "40px 0" }}>
                     <div style={{ width: 64, height: 64, borderRadius: "50%", background: T.goldMuted, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", color: T.gold }}>
@@ -101,36 +100,38 @@ export function ScheduleTourPage() {
                   </div>
                 ) : (
                   <>
-                    <h2 style={{ fontFamily: F.display, fontSize: 28, fontWeight: 600, color: T.navy, marginBottom: 8 }}>
-                      Request a Tour
-                    </h2>
-                    <p style={{ fontFamily: F.body, fontSize: 14, color: T.textLight, marginBottom: 28, lineHeight: 1.6 }}>
+                    <h1 style={{ fontFamily: F.display, fontSize: 28, fontWeight: 600, color: T.navy, marginBottom: 4 }}>
+                      Schedule a Tour
+                    </h1>
+                    <p style={{ fontFamily: F.body, fontSize: 14, color: T.textLight, marginBottom: 12, lineHeight: 1.6 }}>
                       Fill out the form below and we will reach out to confirm a time that works for you.
                     </p>
                     <form onSubmit={handleSubmit} name="tour-request" data-netlify="true" data-netlify-honeypot="bot-field">
                       <input type="hidden" name="form-name" value="tour-request" />
                       <input type="hidden" name="bot-field" />
-                      <div style={{ marginBottom: 18 }}>
+                      <div className="tour-fields">
+                      <div>
                         <label style={labelStyle} htmlFor="tour-name">Your Name</label>
                         <input id="tour-name" required type="text" name="name" value={fields.name} onChange={updateField("name")} style={inputStyle} />
                       </div>
-                      <div style={{ marginBottom: 18 }}>
+                      <div>
                         <label style={labelStyle} htmlFor="tour-email">Email Address</label>
                         <input id="tour-email" required type="email" name="email" value={fields.email} onChange={updateField("email")} style={inputStyle} />
                       </div>
-                      <div style={{ marginBottom: 18 }}>
+                      <div>
                         <label style={labelStyle} htmlFor="tour-phone">Phone Number</label>
                         <input id="tour-phone" required type="tel" name="phone" value={fields.phone} onChange={updateField("phone")} style={inputStyle} />
                       </div>
-                      <div style={{ marginBottom: 18 }}>
+                      <div>
                         <label style={labelStyle} htmlFor="tour-relationship">Relationship to Resident</label>
                         <input id="tour-relationship" type="text" name="relationship" value={fields.relationship} onChange={updateField("relationship")} style={inputStyle} />
                       </div>
-                      <div style={{ marginBottom: 28 }}>
+                      <div className="tour-message-field">
                         <label style={labelStyle} htmlFor="tour-message">Tell Us About Your Loved One</label>
-                        <textarea id="tour-message" rows={4} name="message" value={fields.message} onChange={updateField("message")} style={{ ...inputStyle, resize: "vertical" }} />
+                        <textarea id="tour-message" rows={2} name="message" value={fields.message} onChange={updateField("message")} style={{ ...inputStyle, resize: "vertical" }} />
                       </div>
-                      <fieldset style={{ margin: "0 0 24px", padding: "12px 14px", background: T.white, border: `1px solid ${T.creamDark}`, borderRadius: 8, minWidth: 0 }}>
+                      </div>
+                      <fieldset style={{ margin: "0 0 16px", padding: "10px 12px", background: T.white, border: `1px solid ${T.creamDark}`, borderRadius: 8, minWidth: 0 }}>
                         <legend style={{ float: "left", width: "100%", padding: 0, marginBottom: 8, fontFamily: F.body, fontSize: 12, fontWeight: 600, letterSpacing: 0.3, color: T.navy }}>
                           Text updates <span style={{ fontWeight: 400, color: T.textBody }}>· Optional</span>
                         </legend>
@@ -177,14 +178,14 @@ export function ScheduleTourPage() {
                 {[
                   { icon: Ico.phone, label: "925-605-6218", href: "tel:9256056218" },
                   { icon: Ico.mail, label: "admin@athomecomfortliving.com", href: "mailto:admin@athomecomfortliving.com" },
-                  { icon: Ico.location, label: "Manteca, CA" },
+                  { icon: Ico.location, label: ADDRESS_LINE, href: MAPS_URL, external: true },
                 ].map((contact) => (
                   <div key={contact.label} style={{ display: "flex", gap: 12, alignItems: "center" }}>
                     <div style={{ width: 40, height: 40, borderRadius: 10, background: T.goldMuted, display: "flex", alignItems: "center", justifyContent: "center", color: T.gold, flexShrink: 0 }}>
                       {contact.icon}
                     </div>
                     {contact.href ? (
-                      <a href={contact.href} style={{ fontFamily: F.body, fontSize: 15, fontWeight: 500, color: T.navy, textDecoration: "none" }}>
+                      <a href={contact.href} {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ fontFamily: F.body, fontSize: 15, fontWeight: 500, color: T.navy, textDecoration: "none" }}>
                         {contact.label}
                       </a>
                     ) : (
@@ -198,6 +199,12 @@ export function ScheduleTourPage() {
                   Fax: (209) 647-2163
                 </p>
               </div>
+              <div style={{ marginTop: 28, borderRadius: T.radius, overflow: "hidden", border: `1px solid ${T.border}`, background: T.cream }}>
+                <iframe title={`Map showing ${ADDRESS_LINE}`} src={MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ display: "block", width: "100%", aspectRatio: "4 / 3", border: 0 }} />
+              </div>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 10, fontFamily: F.body, fontSize: 13, fontWeight: 600, color: T.navy }}>
+                Get directions
+              </a>
             </Reveal>
           </div>
         </div>

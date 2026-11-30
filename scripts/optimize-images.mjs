@@ -33,5 +33,11 @@ await walk(publicDir);
 await sharp(path.join(publicDir, 'outside.jpg')).rotate()
   .resize(1200, 630, { fit: 'cover', position: 'south' }).jpeg({ quality: 85 })
   .toFile(path.join(output, 'social-home.jpg'));
+// Small PNG icons so browsers and crawlers never fetch the full-size logo.
+for (const size of [32, 180, 192, 512]) {
+  await sharp(path.join(publicDir, 'rmvbckgrnd.png'))
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png({ compressionLevel: 9 })
+    .toFile(path.join(output, `icon-${size}.png`));
+}
 await writeFile('src/data/images.json', JSON.stringify(manifest, null, 2) + '\n');
 console.log(`Prepared responsive WebP images for ${Object.keys(manifest).length} originals.`);

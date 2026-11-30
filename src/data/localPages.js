@@ -54,7 +54,7 @@ export const localPageConfigs = [
   },
   {
     path: "/residential-care-home-manteca-ca/",
-    title: "Residential Care Home in Manteca, CA | At Home Comfort Assisted Living",
+    title: "Residential Care Home in Manteca, CA | At Home Comfort",
     description:
       "Learn about our residential care home in Manteca, CA offering personalized support, meals, medication routines, and a calm, family-style setting.",
     h1: "Residential Care Home in Manteca, CA",
@@ -87,7 +87,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-manteca-ca/",
-    title: "Board and Care Home in Manteca, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home in Manteca, CA | At Home Comfort",
     description:
       "Discover a small board and care home in Manteca, CA with personalized senior support, meals, medication routines, and private family tours.",
     h1: "Board and Care Home in Manteca, CA",
@@ -120,7 +120,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-stockton-ca/",
-    title: "Senior Care Home near Stockton, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Stockton, CA | At Home Comfort",
     description:
       "Serving families from Stockton, our small senior care home near Stockton offers personalized support in a warm assisted living setting in Manteca, CA.",
     h1: "Senior Care Home near Stockton, CA",
@@ -153,7 +153,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-lathrop-ca/",
-    title: "Senior Care Home near Lathrop, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Lathrop, CA | At Home Comfort",
     description:
       "Serving families from Lathrop, our small senior care home near Lathrop provides personalized assisted living support in Manteca, CA.",
     h1: "Senior Care Home near Lathrop, CA",
@@ -186,7 +186,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-ripon-ca/",
-    title: "Senior Care Home near Ripon, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Ripon, CA | At Home Comfort",
     description:
       "Serving families from Ripon, our small senior care home near Ripon offers warm, personalized assisted living support in Manteca, CA.",
     h1: "Senior Care Home near Ripon, CA",
@@ -219,7 +219,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-tracy-ca/",
-    title: "Senior Care Home near Tracy, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Tracy, CA | At Home Comfort",
     description:
       "Serving families from Tracy, our small senior care home near Tracy offers personalized daily support in a warm assisted living home in Manteca, CA.",
     h1: "Senior Care Home near Tracy, CA",
@@ -289,7 +289,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-stockton-ca/",
-    title: "Board and Care Home near Stockton, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Stockton, CA | At Home Comfort",
     description:
       "Serving families from Stockton, our small board and care home near Stockton provides personalized senior support in a warm residential setting in Manteca, CA.",
     h1: "Board and Care Home near Stockton, CA",
@@ -359,7 +359,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-tracy-ca/",
-    title: "Board and Care Home near Tracy, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Tracy, CA | At Home Comfort",
     description:
       "Serving families from Tracy, our small board and care home near Tracy provides personalized daily support in a warm, licensed residential setting in Manteca, CA.",
     h1: "Board and Care Home near Tracy, CA",
@@ -429,7 +429,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-lathrop-ca/",
-    title: "Board and Care Home near Lathrop, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Lathrop, CA | At Home Comfort",
     description:
       "Serving families from Lathrop, our small board and care home near Lathrop provides personalized daily support in a warm residential setting in Manteca, CA.",
     h1: "Board and Care Home near Lathrop, CA",
@@ -499,7 +499,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-ripon-ca/",
-    title: "Board and Care Home near Ripon, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Ripon, CA | At Home Comfort",
     description:
       "Serving families from Ripon, our small board and care home near Ripon provides personalized daily support in a warm, licensed residential setting in Manteca, CA.",
     h1: "Board and Care Home near Ripon, CA",
@@ -569,7 +569,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-lodi-ca/",
-    title: "Board and Care Home near Lodi, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Lodi, CA | At Home Comfort",
     description:
       "Serving families from Lodi, our small board and care home near Lodi provides personalized daily senior support in a warm, licensed residential setting in Manteca, CA.",
     h1: "Board and Care Home near Lodi, CA",
@@ -602,7 +602,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-lodi-ca/",
-    title: "Senior Care Home near Lodi, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Lodi, CA | At Home Comfort",
     description:
       "Serving families from Lodi, our small senior care home near Lodi provides warm, personalized assisted living support in a family-style residential home in Manteca, CA.",
     h1: "Senior Care Home near Lodi, CA",
@@ -672,7 +672,7 @@ export const localPageConfigs = [
   },
   {
     path: "/board-and-care-modesto-ca/",
-    title: "Board and Care Home near Modesto, CA | At Home Comfort Assisted Living",
+    title: "Board and Care Home near Modesto, CA | At Home Comfort",
     description:
       "Serving families from Modesto, our small board and care home near Modesto provides personalized daily support in a warm, licensed residential setting in Manteca, CA.",
     h1: "Board and Care Home near Modesto, CA",
@@ -705,7 +705,7 @@ export const localPageConfigs = [
   },
   {
     path: "/senior-care-home-modesto-ca/",
-    title: "Senior Care Home near Modesto, CA | At Home Comfort Assisted Living",
+    title: "Senior Care Home near Modesto, CA | At Home Comfort",
     description:
       "Serving families from Modesto, our small senior care home near Modesto provides warm, personalized assisted living support in a family-style home in Manteca, CA.",
     h1: "Senior Care Home near Modesto, CA",

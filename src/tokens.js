@@ -16,8 +16,8 @@ export const T = {
 };
 
 export const F = {
-  display: "'Cormorant Garamond', Georgia, serif",
-  body: "'Outfit', 'Helvetica Neue', sans-serif",
+  display: "var(--font-display), Georgia, serif",
+  body: "var(--font-body), 'Helvetica Neue', sans-serif",
 };
 
 export const W = { maxWidth: 1080, margin: "0 auto", padding: "0 24px" };
