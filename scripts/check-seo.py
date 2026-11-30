@@ -102,7 +102,8 @@ tour = pages['/schedule-a-tour/']
 checkbox = [a for t, a in tour.tags if t == 'input' and a.get('id') == 'tour-sms-consent']
 assert len(checkbox) == 1 and checkbox[0].get('type') == 'checkbox'
 assert 'required' not in checkbox[0] and 'checked' not in checkbox[0]
-assert 'Text updates' in ''.join(tour.text) and '· Optional' in ''.join(tour.text)
+assert '(optional)' in ''.join(tour.text)
+assert 'I have read and acknowledge the' in ''.join(tour.text)
 assert 'Not required to request a tour.' in ''.join(tour.text)
 assert '/privacy-policy/' in pages
 policy_text = ''.join(pages['/privacy-policy/'].text)

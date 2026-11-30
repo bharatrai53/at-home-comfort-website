@@ -74,10 +74,14 @@ function NavLogo({ scrolled }) {
   );
 }
 
+const solidNavPaths = new Set(["/schedule-a-tour/", "/schedule-a-tour"]);
+
 export function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledPast, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  // Pages without a dark hero use the compact, solid bar from the start.
+  const scrolled = scrolledPast || solidNavPaths.has(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);

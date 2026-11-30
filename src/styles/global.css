@@ -168,6 +168,19 @@ textarea:focus {
 }
 
 /* Compact tour form: keep consent and submit within the desktop form view. */
+.tour-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .tour-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tour-map { flex: none !important; height: 220px; }
+}
+@media (max-width: 600px) {
+  .tour-layout { margin-top: -32px; }
+}
 .tour-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
