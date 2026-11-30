@@ -140,7 +140,7 @@ export function Footer() {
             At Home Comfort Assisted Living values your privacy. We use your phone number only to communicate regarding inquiries, appointments, services, and care-related updates. We do not sell or share your personal information or SMS consent with third parties for marketing purposes. Text messaging is optional. By checking the SMS consent box on our inquiry form, you agree to receive text messages from us. Message frequency varies, and message and data rates may apply. You may reply STOP at any time to unsubscribe or HELP for assistance. For questions, contact us at{" "}
             <a href="tel:925-605-6218" style={{ color: T.gold, textDecoration: "underline", textUnderlineOffset: 3, whiteSpace: "nowrap" }}>925-605-6218</a>.
           </p>
-          <Link href="/privacy-policy/" style={{ display: "inline-block", marginTop: 12, fontFamily: F.body, fontSize: 13, color: T.gold, textDecoration: "underline", textUnderlineOffset: 3 }}>Privacy Policy</Link>
+          <Link href="/privacy-policy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)" style={{ display: "inline-block", marginTop: 12, fontFamily: F.body, fontSize: 13, color: T.gold, textDecoration: "underline", textUnderlineOffset: 3 }}>Privacy Policy</Link>
         </section>
       </div>
     </footer>

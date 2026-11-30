@@ -133,7 +133,7 @@ export function ScheduleTourPage() {
                       <div style={{ marginBottom: 24, padding: 18, background: T.cream, border: `1px solid ${T.border}`, borderRadius: T.radius }}>
                         <label htmlFor="tour-sms-consent" style={{ display: "flex", alignItems: "flex-start", gap: 12, fontFamily: F.body, fontSize: 13, color: T.textBody, lineHeight: 1.7, cursor: "pointer" }}>
                           <input id="tour-sms-consent" name="sms-consent" type="checkbox" value="yes" checked={smsConsent} onChange={event => setSmsConsent(event.target.checked)} aria-describedby="tour-sms-help" style={{ flexShrink: 0, width: 18, height: 18, marginTop: 3, accentColor: T.navy }} />
-                          <span>{SMS_DISCLOSURE} I have read and acknowledge the <Link href="/privacy-policy/" style={{ color: T.navy, textDecoration: "underline" }}>Privacy Policy</Link>.</span>
+                          <span>{SMS_DISCLOSURE} I have read and acknowledge the <Link href="/privacy-policy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)" style={{ color: T.navy, textDecoration: "underline" }}>Privacy Policy</Link>.</span>
                         </label>
                         <p id="tour-sms-help" style={{ fontFamily: F.body, fontSize: 12, color: T.textBody, lineHeight: 1.7, marginTop: 12 }}>
                           SMS consent is optional and is not required to request a tour. For assistance, call <a href="tel:9256056218" style={{ color: T.navy, whiteSpace: "nowrap" }}>925-605-6218</a>.
